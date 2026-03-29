@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Multi-Tenant ─────────────────────────────────────────────────────────────
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users      User[]
+  contacts   Contact[]
+  deals      Deal[]
+  activities Activity[]
+  reminders  Reminder[]
+  roles      Role[]
+  auditLogs  AuditLog[]
+}
+
+// ─── RBAC ─────────────────────────────────────────────────────────────────────
+
+model Role {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String
+  // e.g. ["contacts:read","contacts:write","contacts:delete","deals:read",...]
+  permissions String[]
+  createdAt   DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  users  User[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  tenantId     String
+  email        String   @unique
+  name         String
+  password     String?  // For email/password auth
+  googleId     String?  @unique
+  roleId       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  role      Role?      @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  reminders Reminder[]
+  auditLogs AuditLog[]
+
+  @@index([tenantId])
+}
+
+// ─── CRM Core ─────────────────────────────────────────────────────────────────
+
+model Contact {
+  id        String    @id @default(cuid())
+  tenantId  String
+  name      String
+  phone     String?
+  email     String?
+  company   String?
+  status    String    @default("Active") // Active | Lead | Inactive
+  deletedAt DateTime? // Soft delete
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deals      Deal[]
+  activities Activity[]
+  reminders  Reminder[]
+
+  @@index([tenantId, deletedAt])
+  @@index([tenantId, status])
+}
+
+model Deal {
+  id                String    @id @default(cuid())
+  tenantId          String
+  contactId         String
+  title             String
+  value             Float     @default(0)
+  // Prospect | Qualified | Proposal | Won | Lost
+  stage             String    @default("Prospect")
+  expectedCloseDate DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, stage])
+  @@index([tenantId, expectedCloseDate])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  tenantId  String
+  contactId String
+  type      String   // call | email | meeting
+  notes     String?
+  date      DateTime @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, contactId])
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  tenantId  String
+  contactId String
+  userId    String
+  message   String
+  dueDate   DateTime
+  status    String   @default("pending") // pending | sent
+  createdAt DateTime @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, dueDate])
+  @@index([tenantId])
+}
+
+// ─── Audit Log ────────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String
+  userId     String?
+  action     String   // CREATE | UPDATE | DELETE
+  resource   String   // contact | deal | reminder ...
+  resourceId String
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, resource, resourceId])
+  @@index([tenantId, createdAt])
+}

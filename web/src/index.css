@@ -1,0 +1,736 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background-attachment: fixed;
+  color: #e2e8f0;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode styles */
+body.light-mode {
+  background: linear-gradient(135deg, #fafbfc 0%, #f4f6f8 50%, #fafbfc 100%);
+  color: #1a1d23;
+}
+
+body.light-mode::before {
+  background: radial-gradient(at 20% 10%, rgba(34, 197, 94, 0.12) 0px, transparent 50%),
+              radial-gradient(at 80% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+              radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.06) 0px, transparent 50%);
+}
+
+/* Light mode component overrides */
+body.light-mode .glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(34, 197, 94, 0.08);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+body.light-mode .glass-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 12px 25px -4px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .btn-primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.35), 0 4px 6px -2px rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+body.light-mode .btn-primary:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.4), 0 10px 10px -5px rgba(34, 197, 94, 0.25);
+}
+
+body.light-mode .btn-secondary {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  color: #374151;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+body.light-mode .btn-secondary:hover {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  color: #1a1d23;
+  border-color: rgba(34, 197, 94, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .input-field {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  color: #1a1d23;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+}
+
+body.light-mode .input-field::placeholder {
+  color: #9ca3af;
+}
+
+body.light-mode .input-field:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+/* Light mode text colors */
+body.light-mode .text-white {
+  color: #1a1d23 !important;
+}
+
+body.light-mode .text-slate-400 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-slate-500 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-slate-600 {
+  color: #4b5563 !important;
+}
+
+body.light-mode .text-slate-300 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-slate-700 {
+  color: #4b5563 !important;
+}
+
+body.light-mode .text-emerald-400 {
+  color: #22c55e !important;
+}
+
+/* Fix dashboard stat cards */
+body.light-mode .glass-card .bg-slate-800\/60 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+}
+
+body.light-mode .glass-card .text-slate-300 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .glass-card .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Fix deals pipeline */
+body.light-mode .bg-slate-900\/20 {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
+}
+
+body.light-mode .bg-blue-500\/10 {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.18)) !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+body.light-mode .bg-violet-500\/10 {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(139, 92, 246, 0.18)) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+body.light-mode .bg-amber-500\/10 {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.18)) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+body.light-mode .bg-emerald-500\/10 {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.18)) !important;
+  border: 1px solid rgba(34, 197, 94, 0.3) !important;
+}
+
+body.light-mode .bg-red-500\/10 {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(239, 68, 68, 0.18)) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Better text contrast in deals pipeline */
+body.light-mode .text-slate-500 {
+  color: #475569 !important;
+}
+
+body.light-mode .text-slate-700 {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+body.light-mode .text-blue-300 {
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+
+body.light-mode .text-violet-300 {
+  color: #7c3aed !important;
+  font-weight: 700 !important;
+}
+
+body.light-mode .text-amber-300 {
+  color: #d97706 !important;
+  font-weight: 700 !important;
+}
+
+body.light-mode .text-emerald-300 {
+  color: #059669 !important;
+  font-weight: 700 !important;
+}
+
+body.light-mode .text-red-300 {
+  color: #dc2626 !important;
+  font-weight: 700 !important;
+}
+
+/* Deal cards in light mode */
+body.light-mode .glass {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(34, 197, 94, 0.12) !important;
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -3px rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light-mode .text-white {
+  color: #1a1d23 !important;
+}
+
+body.light-mode .text-emerald-400 {
+  color: #22c55e !important;
+  font-weight: 600 !important;
+}
+
+/* Fix selects and inputs */
+body.light-mode .bg-slate-900\/60 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+  color: #1a1d23 !important;
+}
+
+body.light-mode .bg-slate-900\/60:focus {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15) !important;
+}
+
+/* Fix orange button to green */
+body.light-mode .bg-amber-500 {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+}
+
+body.light-mode .bg-amber-500:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+}
+
+body.light-mode .shadow-amber-500\/20 {
+  box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.35) !important;
+}
+
+/* Fix CSV info box */
+body.light-mode .bg-slate-900\/50 {
+  background: transparent !important;
+  border: 1px solid rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .bg-slate-800 {
+  background: transparent !important;
+  border: 1px solid rgba(34, 197, 94, 0.12) !important;
+}
+
+/* Fix ALL remaining gray backgrounds */
+body.light-mode .bg-slate-900 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-slate-800 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-slate-700 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-slate-600 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-gray-900 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-gray-800 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-gray-700 {
+  background: transparent !important;
+}
+
+body.light-mode .bg-gray-600 {
+  background: transparent !important;
+}
+
+/* Fix ALL remaining gray borders */
+body.light-mode .border-slate-900 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-slate-800 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-slate-700 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-slate-600 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-gray-900 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-gray-800 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-gray-700 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+body.light-mode .border-gray-600 {
+  border-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+/* Fix ALL remaining gray text */
+body.light-mode .text-slate-900 {
+  color: #1a1d23 !important;
+}
+
+body.light-mode .text-slate-800 {
+  color: #374151 !important;
+}
+
+body.light-mode .text-slate-700 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-slate-600 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-slate-500 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-slate-400 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-slate-300 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-gray-900 {
+  color: #1a1d23 !important;
+}
+
+body.light-mode .text-gray-800 {
+  color: #374151 !important;
+}
+
+body.light-mode .text-gray-700 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-gray-600 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+body.light-mode .text-gray-300 {
+  color: #9ca3af !important;
+}
+
+/* Fix settings modal specifically - OVERRIDE EVERYTHING */
+body.light-mode .fixed.inset-0 .glass-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 12px 25px -4px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Fix settings modal content */
+body.light-mode .fixed.inset-0 .glass-card .bg-slate-800\/60,
+body.light-mode .fixed.inset-0 .glass-card .bg-slate-700,
+body.light-mode .fixed.inset-0 .glass-card .bg-slate-900 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+}
+
+/* Fix settings modal text */
+body.light-mode .fixed.inset-0 .glass-card .text-slate-300,
+body.light-mode .fixed.inset-0 .glass-card .text-slate-400,
+body.light-mode .fixed.inset-0 .glass-card .text-slate-500 {
+  color: #6b7280 !important;
+}
+
+body.light-mode .fixed.inset-0 .glass-card .text-white {
+  color: #1a1d23 !important;
+}
+
+/* Fix toggle switches in settings modal - make them more visible */
+body.light-mode .fixed.inset-0 .glass-card button.w-12 {
+  background: #e5e7eb !important;
+  border: 2px solid #d1d5db !important;
+  position: relative !important;
+}
+
+body.light-mode .fixed.inset-0 .glass-card button.w-12:hover {
+  background: #d1d5db !important;
+  border-color: #9ca3af !important;
+}
+
+/* Fix toggle circle positioning - ensure both states have same 2px offset */
+body.light-mode .fixed.inset-0 .glass-card button.w-12 .absolute.top-0\.5 {
+  top: 2px !important;
+  left: 2px !important;
+  right: 2px !important;
+  transform: none !important;
+}
+
+/* Don't make settings modal backgrounds transparent */
+body.light-mode .glass-card .bg-slate-800\/60 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(34, 197, 94, 0.15) !important;
+}
+
+/* Light mode table styles */
+body.light-mode table {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(34, 197, 94, 0.08);
+}
+
+body.light-mode table th {
+  background: linear-gradient(135deg, #fafbfc, #f4f6f8);
+  color: #1a1d23;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.12);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+body.light-mode table td {
+  border-bottom: 1px solid rgba(34, 197, 94, 0.06);
+  color: #374151;
+  font-weight: 500;
+}
+
+body.light-mode table tr:hover td {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.04), rgba(34, 197, 94, 0.02));
+}
+
+/* Light mode status badges */
+body.light-mode .status-badge {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  color: #374151;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  font-weight: 500;
+}
+
+/* Light mode sidebar */
+body.light-mode aside {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  backdrop-filter: blur(24px);
+  border-color: rgba(34, 197, 94, 0.12);
+  box-shadow: 8px 0 25px -5px rgba(0, 0, 0, 0.06), 4px 0 10px -3px rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode aside button {
+  color: #6b7280;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+}
+
+body.light-mode aside button:hover {
+  color: #1a1d23;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(34, 197, 94, 0.04));
+  transform: translateX(4px);
+  box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.1);
+}
+
+body.light-mode aside button.active {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.08));
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.25);
+  box-shadow: 0 8px 25px -5px rgba(34, 197, 94, 0.25), 0 4px 10px -3px rgba(34, 197, 94, 0.15);
+  font-weight: 600;
+}
+
+body.light-mode aside button.active:hover {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.12));
+  transform: translateX(6px);
+  box-shadow: 0 12px 25px -5px rgba(34, 197, 94, 0.3), 0 6px 10px -3px rgba(34, 197, 94, 0.2);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(at 20% 10%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Enhanced scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(135deg, #475569, #64748b); 
+  border-radius: 4px; 
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, #64748b, #94a3b8); }
+
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Enhanced glass panel utility with better depth */
+.glass {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.9);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 20px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Enhanced button styles with better animations */
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+  position: relative;
+  overflow: hidden;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.8s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.5);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(51, 65, 85, 0.8);
+  color: #e2e8f0;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(71, 85, 105, 0.9);
+  border-color: rgba(148, 163, 184, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced status badges with better contrast */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.status-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+  animation: pulse-glow 2s infinite;
+}
+
+.status-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Loading animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced form inputs with better focus states */
+.input-field {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 16px;
+  padding: 16px 20px;
+  color: #e2e8f0;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.input-field:hover {
+  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.input-field::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+  font-weight: 400;
+}
+
+/* Kanban enhancements */
+.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+  cursor: grabbing !important;
+}
+
+.drop-zone-active {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+/* Mobile responsive sidebar */
+@media (max-width: 768px) {
+  .glass {
+    border-radius: 12px;
+  }
+  
+  .glass-card {
+    border-radius: 8px;
+  }
+}
+
+/* Selection colors */
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: white;
+}
